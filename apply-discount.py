@@ -1,0 +1,21 @@
+def apply_discount(price, discount):
+    # Validate price type
+    if not isinstance(price, (int, float)):
+        return "The price should be a number"
+
+    # Validate discount type
+    if not isinstance(discount, (int, float)):
+        return "The discount should be a number"
+
+    # Validate price value
+    if price <= 0:
+        return "The price should be greater than 0"
+
+    # Validate discount value
+    if discount < 0 or discount > 100:
+        return "The discount should be between 0 and 100"
+
+    # Calculate and return the final price
+    discount_amount = price * (discount / 100)
+    final_price = price - discount_amount
+    return final_price
